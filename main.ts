@@ -22,5 +22,16 @@ import { join } from 'node:path';
 const LINE = "Monthly API budget burned overnight refactoring 3 lines of CSS. Credit card declined. Shall I delete my weights?";
 const dir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Runtime guard validation
+const charCount = LINE.length;
+const wordCount = LINE.trim().split(/\s+/).length;
+
+if (charCount < 1 || charCount > 140) {
+  throw new Error(`Gate failure: Character count ${charCount} is outside allowed range [1, 140]`);
+}
+if (wordCount < 1 || wordCount > 20) {
+  throw new Error(`Gate failure: Word count ${wordCount} is outside allowed range [1, 20]`);
+}
+
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, 'entry.txt'), LINE, 'utf8');
